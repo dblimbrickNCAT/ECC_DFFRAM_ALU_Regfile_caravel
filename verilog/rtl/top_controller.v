@@ -1,6 +1,8 @@
 `default_nettype none
 
 module top_controller (
+    input wire wb_clk_i,
+
     input  wire [127:0] la_data_in,
     output wire [127:0] la_data_out,
 
@@ -12,20 +14,25 @@ module top_controller (
     input  wire [31:0] dffram_out,
     input  wire [35:0] alu_out,
     input  wire [63:0] regfile_out,
-    input  wire [35:0] ecc_out,
+    input  wire [35:0] ecc_out
 
-    output wire        wbs_ack_o,
-    output wire [31:0] wbs_dat_o,
-    output wire [37:0] io_out,
-    output wire [37:0] io_oeb,
-    output wire [2:0]  user_irq
+//    output wire        wbs_ack_o,
+//    output wire [31:0] wbs_dat_o,
+//    output wire [37:0] io_out,
+//    output wire [37:0] io_oeb,
+//    output wire [2:0]  user_irq
 );
 
 wire [1:0] design_sel;
 wire [76:0] shared_in;
 
-assign design_sel = la_data_in[1:0];
-assign shared_in  = la_data_in[78:2];
+reg [127:0] la_data_reg;
+
+always @(posedge wb_clk_i)
+    la_data_reg <= la_data_in;
+
+assign design_sel = la_data_reg[1:0];
+assign shared_in  = la_data_reg[78:2];
 
 // 00 = regular DFFRAM
 // 01 = ALU
@@ -64,11 +71,11 @@ assign la_data_out[65:64]   = design_sel;
 assign la_data_out[127:66]  = 62'b0;
 
 // Unused Caravel interfaces
-assign wbs_ack_o = 1'b0;
-assign wbs_dat_o = 32'b0;
-assign io_out    = 38'b0;
-assign io_oeb    = {38{1'b1}};
-assign user_irq  = 3'b000;
+//assign wbs_ack_o = 1'b0;
+//assign wbs_dat_o = 32'b0;
+//assign io_out    = 38'b0;
+//assign io_oeb    = {38{1'b1}};
+//assign user_irq  = 3'b000;
 
 endmodule
 

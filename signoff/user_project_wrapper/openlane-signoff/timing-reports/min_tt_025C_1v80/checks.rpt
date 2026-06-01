@@ -4,8 +4,8 @@ report_checks -unconstrained
 ===========================================================================
 ======================= min_tt_025C_1v80 Corner ===================================
 
-Startpoint: wb_rst_i (input port clocked by clk)
-Endpoint: mprj/_305_ (rising edge-triggered flip-flop clocked by clk)
+Startpoint: la_data_in[0] (input port clocked by clk)
+Endpoint: u_ecc_dffram_ram (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
 
@@ -13,83 +13,32 @@ Fanout         Cap        Slew       Delay        Time   Description
 ---------------------------------------------------------------------------------------------
                                   0.000000    0.000000   clock clk (rise edge)
                                   5.570000    5.570000   clock network delay (propagated)
-                                 12.500000   18.070000 ^ input external delay
-     2    0.025357    0.000000    0.000000   18.070000 ^ wb_rst_i (in)
-                                                         wb_rst_i (net)
-                      0.000864    0.000432   18.070431 ^ mprj/input37/A (sky130_fd_sc_hd__buf_4)
-     3    0.099660    0.276812    0.248303   18.318733 ^ mprj/input37/X (sky130_fd_sc_hd__buf_4)
-                                                         mprj/net37 (net)
-                      0.281440    0.028603   18.347336 ^ mprj/_153_/A1 (sky130_fd_sc_hd__a21oi_4)
-     1    0.004837    0.066351    0.083245   18.430582 v mprj/_153_/Y (sky130_fd_sc_hd__a21oi_4)
-                                                         mprj/_039_ (net)
-                      0.066351    0.000092   18.430674 v mprj/hold50/A (sky130_fd_sc_hd__dlygate4sd3_1)
-     1    0.004397    0.060437    0.569260   18.999935 v mprj/hold50/X (sky130_fd_sc_hd__dlygate4sd3_1)
-                                                         mprj/net324 (net)
-                      0.060437    0.000078   19.000013 v mprj/hold8/A (sky130_fd_sc_hd__dlygate4sd3_1)
-    15    0.056936    0.288685    0.785850   19.785862 v mprj/hold8/X (sky130_fd_sc_hd__dlygate4sd3_1)
-                                                         mprj/net282 (net)
-                      0.288693    0.001723   19.787586 v mprj/hold51/A (sky130_fd_sc_hd__dlygate4sd3_1)
-     7    0.040279    0.215661    0.826933   20.614519 v mprj/hold51/X (sky130_fd_sc_hd__dlygate4sd3_1)
-                                                         mprj/net325 (net)
-                      0.215661    0.000512   20.615030 v mprj/_160_/A (sky130_fd_sc_hd__nand2_2)
-     2    0.014904    0.105932    0.163373   20.778404 ^ mprj/_160_/Y (sky130_fd_sc_hd__nand2_2)
-                                                         mprj/_044_ (net)
-                      0.105936    0.000773   20.779177 ^ mprj/hold52/A (sky130_fd_sc_hd__dlygate4sd3_1)
-     5    0.045784    0.449853    0.847871   21.627047 ^ mprj/hold52/X (sky130_fd_sc_hd__dlygate4sd3_1)
-                                                         mprj/net326 (net)
-                      0.449853    0.001377   21.628424 ^ mprj/fanout124/A (sky130_fd_sc_hd__buf_6)
-    33    0.132205    0.264068    0.320350   21.948774 ^ mprj/fanout124/X (sky130_fd_sc_hd__buf_6)
-                                                         mprj/net124 (net)
-                      0.264072    0.000833   21.949608 ^ mprj/_161_/A (sky130_fd_sc_hd__inv_2)
-     2    0.006861    0.057027    0.065860   22.015467 v mprj/_161_/Y (sky130_fd_sc_hd__inv_2)
-                                                         mprj/_000_ (net)
-                      0.057027    0.000046   22.015514 v mprj/_233_/A2 (sky130_fd_sc_hd__a32o_1)
-     1    0.002196    0.038286    0.238582   22.254097 v mprj/_233_/X (sky130_fd_sc_hd__a32o_1)
-                                                         mprj/_009_ (net)
-                      0.038286    0.000012   22.254108 v mprj/hold157/A (sky130_fd_sc_hd__dlygate4sd3_1)
-     1    0.002146    0.049763    0.539636   22.793745 v mprj/hold157/X (sky130_fd_sc_hd__dlygate4sd3_1)
-                                                         mprj/net431 (net)
-                      0.049763    0.000021   22.793766 v mprj/hold41/A (sky130_fd_sc_hd__dlygate4sd3_1)
-     1    0.002636    0.051992    0.548550   23.342316 v mprj/hold41/X (sky130_fd_sc_hd__dlygate4sd3_1)
-                                                         mprj/net315 (net)
-                      0.051992    0.000030   23.342346 v mprj/hold158/A (sky130_fd_sc_hd__dlygate4sd3_1)
-     1    0.001933    0.048629    0.543027   23.885372 v mprj/hold158/X (sky130_fd_sc_hd__dlygate4sd3_1)
-                                                         mprj/net432 (net)
-                      0.048629    0.000018   23.885391 v mprj/_305_/D (sky130_fd_sc_hd__dfxtp_4)
-                                             23.885391   data arrival time
+                                  1.870000    7.440000 ^ input external delay
+     1    0.154820    0.860000    0.000000    7.440000 ^ la_data_in[0] (in)
+                                                         la_data_in[0] (net)
+                      0.890768    0.015384    7.455384 ^ u_top_controller/la_data_in[0] (top_controller)
+     1    0.310573    0.350970    3.323029   10.778413 ^ u_top_controller/ecc_in[0] (top_controller)
+                                                         ecc_in[0] (net)
+                      0.374704    0.070420   10.848833 ^ u_ecc_dffram_ctrl/la_data_in[0] (dffram_project_ecc)
+     1    0.283852    0.320077    3.740528   14.589361 ^ u_ecc_dffram_ctrl/ram_addr[0] (dffram_project_ecc)
+                                                         ecc_ram_addr[0] (net)
+                      0.355196    0.084017   14.673379 ^ u_ecc_dffram_ram/A0[0] (DFFRAM512x32)
+                                             14.673379   data arrival time
 
-                                 25.000000   25.000000   clock clk (rise edge)
-                                  4.650000   29.650000   clock source latency
-     2    0.045958    0.610000    0.000000   29.650000 ^ wb_clk_i (in)
+                                 50.000000   50.000000   clock clk (fall edge)
+                                  4.650000   54.650002   clock source latency
+     4    0.946104    0.610000    0.000000   54.650002 v wb_clk_i (in)
                                                          wb_clk_i (net)
-                      0.616693    0.003347   29.653345 ^ mprj/wire3/A (sky130_fd_sc_hd__buf_4)
-     3    0.043704    0.132282    0.295669   29.949015 ^ mprj/wire3/X (sky130_fd_sc_hd__buf_4)
-                                                         mprj/net274 (net)
-                      0.132688    0.005294   29.954308 ^ mprj/wire2/A (sky130_fd_sc_hd__buf_6)
-     3    0.098359    0.197490    0.236511   30.190819 ^ mprj/wire2/X (sky130_fd_sc_hd__buf_6)
-                                                         mprj/net273 (net)
-                      0.197760    0.006004   30.196823 ^ mprj/_155_/A1 (sky130_fd_sc_hd__mux2_1)
-     3    0.049934    0.437838    0.451490   30.648314 ^ mprj/_155_/X (sky130_fd_sc_hd__mux2_1)
-                                                         mprj/clk (net)
-                      0.437849    0.001894   30.650208 ^ mprj/wire1/A (sky130_fd_sc_hd__buf_4)
-     3    0.046619    0.138052    0.273211   30.923418 ^ mprj/wire1/X (sky130_fd_sc_hd__buf_4)
-                                                         mprj/net272 (net)
-                      0.138379    0.005464   30.928883 ^ mprj/clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
-     9    0.090763    0.107644    0.211031   31.139914 ^ mprj/clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
-                                                         mprj/clknet_0_clk (net)
-                      0.107883    0.004100   31.144012 ^ mprj/clkbuf_2_2__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
-    21    0.062247    0.080381    0.180286   31.324299 ^ mprj/clkbuf_2_2__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
-                                                         mprj/clknet_2_2__leaf_clk (net)
-                      0.080802    0.004576   31.328875 ^ mprj/_305_/CLK (sky130_fd_sc_hd__dfxtp_4)
-                                 -0.250000   31.078875   clock uncertainty
-                                  0.000000   31.078875   clock reconvergence pessimism
-                                 -0.105396   30.973478   library setup time
-                                             30.973478   data required time
+                      2.266546    0.828273   55.478271 v u_ecc_dffram_ram/CLK (DFFRAM512x32)
+                                 -0.250000   55.228271   clock uncertainty
+                                  0.000000   55.228271   clock reconvergence pessimism
+                                 -1.938780   53.289494   library setup time
+                                             53.289494   data required time
 ---------------------------------------------------------------------------------------------
-                                             30.973478   data required time
-                                            -23.885391   data arrival time
+                                             53.289494   data required time
+                                            -14.673379   data arrival time
 ---------------------------------------------------------------------------------------------
-                                              7.088089   slack (MET)
+                                             38.616112   slack (MET)
 
 
 
@@ -107,48 +56,686 @@ No paths found.
 ============================================================================
 ======================= min_tt_025C_1v80 Corner ===================================
 
-max fanout
+max slew
 
-Pin                                   Limit Fanout  Slack
----------------------------------------------------------
-mprj/fanout124/X                         10     33    -23 (VIOLATED)
-mprj/fanout125/X                         10     33    -23 (VIOLATED)
-mprj/_159_/Y                             10     29    -19 (VIOLATED)
-mprj/_156_/X                             10     27    -17 (VIOLATED)
-mprj/_195_/X                             10     23    -13 (VIOLATED)
-mprj/_182_/X                             10     21    -11 (VIOLATED)
-mprj/clkbuf_2_2__f_clk/X                 10     21    -11 (VIOLATED)
-mprj/_176_/Y                             10     19     -9 (VIOLATED)
-mprj/_297_/Q                             10     19     -9 (VIOLATED)
-mprj/clkbuf_2_1__f_clk/X                 10     19     -9 (VIOLATED)
-mprj/clkbuf_2_3__f_clk/X                 10     19     -9 (VIOLATED)
-mprj/clkbuf_2_0__f_clk/X                 10     17     -7 (VIOLATED)
-mprj/hold140/X                           10     17     -7 (VIOLATED)
-mprj/wire4/X                             10     17     -7 (VIOLATED)
-mprj/_157_/Y                             10     15     -5 (VIOLATED)
-mprj/_298_/Q                             10     15     -5 (VIOLATED)
-mprj/_301_/Q                             10     15     -5 (VIOLATED)
-mprj/_305_/Q                             10     15     -5 (VIOLATED)
-mprj/hold8/X                             10     15     -5 (VIOLATED)
-mprj/_228_/X                             10     13     -3 (VIOLATED)
-mprj/_299_/Q                             10     13     -3 (VIOLATED)
-mprj/_302_/Q                             10     13     -3 (VIOLATED)
-mprj/_303_/Q                             10     13     -3 (VIOLATED)
-mprj/_309_/Q                             10     13     -3 (VIOLATED)
-mprj/_311_/Q                             10     13     -3 (VIOLATED)
-mprj/_158_/Y                             10     11        (VIOLATED)
-mprj/_175_/X                             10     11        (VIOLATED)
-mprj/_300_/Q                             10     11        (VIOLATED)
-mprj/_308_/Q                             10     11        (VIOLATED)
-mprj/_310_/Q                             10     11        (VIOLATED)
-mprj/_312_/Q                             10     11        (VIOLATED)
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+u_regfile/macro_in[59]                  0.750000    2.642690   -1.892691 (VIOLATED)
+u_regfile/macro_in[47]                  0.750000    2.601160   -1.851160 (VIOLATED)
+u_regfile/macro_in[45]                  0.750000    2.522005   -1.772005 (VIOLATED)
+u_regfile/macro_in[38]                  0.750000    2.451381   -1.701381 (VIOLATED)
+u_regfile/clk                           0.750000    2.435462   -1.685462 (VIOLATED)
+u_regfile/macro_in[63]                  0.750000    2.428655   -1.678655 (VIOLATED)
+u_ecc_dffram_ctrl/clk                   0.750000    2.360289   -1.610289 (VIOLATED)
+u_regfile/macro_in[58]                  0.750000    2.355803   -1.605803 (VIOLATED)
+u_regfile/macro_in[68]                  0.750000    2.348233   -1.598233 (VIOLATED)
+u_top_controller/regfile_out[50]        0.750000    2.334847   -1.584847 (VIOLATED)
+u_regfile/macro_in[72]                  0.750000    2.305680   -1.555680 (VIOLATED)
+u_ecc_dffram_ram/CLK                    0.750000    2.266546   -1.516547 (VIOLATED)
+u_regfile/macro_in[24]                  0.750000    2.164069   -1.414069 (VIOLATED)
+u_regfile/macro_in[30]                  0.750000    2.147687   -1.397687 (VIOLATED)
+u_regfile/macro_in[46]                  0.750000    2.128763   -1.378763 (VIOLATED)
+u_alu/macro_in[36]                      0.750000    2.128681   -1.378681 (VIOLATED)
+u_regfile/macro_in[14]                  0.750000    2.111869   -1.361869 (VIOLATED)
+u_regfile/macro_in[55]                  0.750000    2.105962   -1.355961 (VIOLATED)
+u_top_controller/regfile_out[46]        0.750000    2.063890   -1.313890 (VIOLATED)
+u_dffram_ram/CLK                        0.750000    2.062797   -1.312797 (VIOLATED)
+u_regfile/macro_in[16]                  0.750000    2.052737   -1.302737 (VIOLATED)
+u_regfile/macro_in[10]                  0.750000    2.051949   -1.301949 (VIOLATED)
+u_regfile/macro_in[23]                  0.750000    2.040910   -1.290910 (VIOLATED)
+u_regfile/macro_in[29]                  0.750000    2.015376   -1.265376 (VIOLATED)
+u_regfile/macro_in[17]                  0.750000    2.007620   -1.257620 (VIOLATED)
+u_regfile/macro_in[71]                  0.750000    1.994795   -1.244795 (VIOLATED)
+u_top_controller/regfile_out[20]        0.750000    1.992554   -1.242554 (VIOLATED)
+u_top_controller/la_data_in[119]        0.750000    1.977792   -1.227793 (VIOLATED)
+u_regfile/macro_in[34]                  0.750000    1.973837   -1.223837 (VIOLATED)
+u_regfile/macro_in[11]                  0.750000    1.935769   -1.185769 (VIOLATED)
+u_regfile/macro_in[26]                  0.750000    1.925645   -1.175645 (VIOLATED)
+u_regfile/macro_in[65]                  0.750000    1.892280   -1.142280 (VIOLATED)
+u_top_controller/la_data_in[124]        0.750000    1.885361   -1.135361 (VIOLATED)
+u_regfile/macro_in[76]                  0.750000    1.876803   -1.126803 (VIOLATED)
+u_regfile/macro_in[12]                  0.750000    1.874737   -1.124737 (VIOLATED)
+u_regfile/macro_in[62]                  0.750000    1.865018   -1.115018 (VIOLATED)
+u_top_controller/la_data_in[123]        0.750000    1.859359   -1.109359 (VIOLATED)
+u_top_controller/la_data_in[126]        0.750000    1.841218   -1.091218 (VIOLATED)
+u_regfile/macro_in[51]                  0.750000    1.831223   -1.081223 (VIOLATED)
+u_top_controller/la_data_in[117]        0.750000    1.824622   -1.074622 (VIOLATED)
+u_regfile/macro_in[27]                  0.750000    1.804104   -1.054104 (VIOLATED)
+u_regfile/macro_in[3]                   0.750000    1.803443   -1.053443 (VIOLATED)
+u_regfile/macro_in[31]                  0.750000    1.798658   -1.048658 (VIOLATED)
+u_top_controller/la_data_in[114]        0.750000    1.794044   -1.044044 (VIOLATED)
+u_regfile/macro_in[52]                  0.750000    1.791667   -1.041667 (VIOLATED)
+u_regfile/macro_in[53]                  0.750000    1.790799   -1.040799 (VIOLATED)
+u_top_controller/la_data_in[120]        0.750000    1.785131   -1.035131 (VIOLATED)
+u_top_controller/la_data_in[115]        0.750000    1.779461   -1.029461 (VIOLATED)
+u_top_controller/regfile_out[44]        0.750000    1.771991   -1.021991 (VIOLATED)
+u_top_controller/la_data_in[109]        0.750000    1.771190   -1.021190 (VIOLATED)
+u_top_controller/la_data_in[112]        0.750000    1.768663   -1.018663 (VIOLATED)
+u_regfile/macro_in[56]                  0.750000    1.753043   -1.003043 (VIOLATED)
+u_regfile/macro_in[66]                  0.750000    1.747342   -0.997342 (VIOLATED)
+u_regfile/macro_in[19]                  0.750000    1.747094   -0.997094 (VIOLATED)
+u_regfile/macro_in[43]                  0.750000    1.740255   -0.990255 (VIOLATED)
+u_regfile/macro_in[64]                  0.750000    1.734151   -0.984151 (VIOLATED)
+u_top_controller/la_data_in[108]        0.750000    1.731476   -0.981476 (VIOLATED)
+u_top_controller/la_data_in[125]        0.750000    1.731156   -0.981156 (VIOLATED)
+u_top_controller/regfile_out[52]        0.750000    1.728500   -0.978500 (VIOLATED)
+u_top_controller/la_data_in[122]        0.750000    1.722248   -0.972248 (VIOLATED)
+u_alu/macro_in[38]                      0.750000    1.715311   -0.965311 (VIOLATED)
+u_top_controller/la_data_in[121]        0.750000    1.712812   -0.962812 (VIOLATED)
+u_top_controller/regfile_out[59]        0.750000    1.711893   -0.961893 (VIOLATED)
+u_top_controller/la_data_in[118]        0.750000    1.706982   -0.956982 (VIOLATED)
+u_top_controller/regfile_out[63]        0.750000    1.706486   -0.956486 (VIOLATED)
+u_regfile/macro_in[21]                  0.750000    1.696703   -0.946703 (VIOLATED)
+u_regfile/macro_in[75]                  0.750000    1.685533   -0.935533 (VIOLATED)
+u_top_controller/la_data_in[102]        0.750000    1.659104   -0.909104 (VIOLATED)
+u_regfile/macro_in[54]                  0.750000    1.653065   -0.903065 (VIOLATED)
+u_regfile/macro_in[57]                  0.750000    1.650945   -0.900945 (VIOLATED)
+u_top_controller/la_data_in[101]        0.750000    1.641395   -0.891395 (VIOLATED)
+u_regfile/macro_in[25]                  0.750000    1.628973   -0.878973 (VIOLATED)
+u_regfile/macro_in[67]                  0.750000    1.628129   -0.878129 (VIOLATED)
+u_top_controller/la_data_in[105]        0.750000    1.624599   -0.874599 (VIOLATED)
+u_regfile/macro_in[49]                  0.750000    1.622919   -0.872919 (VIOLATED)
+u_alu/macro_in[60]                      0.750000    1.618372   -0.868372 (VIOLATED)
+u_regfile/macro_in[32]                  0.750000    1.602720   -0.852720 (VIOLATED)
+u_regfile/macro_in[1]                   0.750000    1.600509   -0.850509 (VIOLATED)
+u_regfile/macro_in[6]                   0.750000    1.596652   -0.846652 (VIOLATED)
+u_regfile/macro_in[35]                  0.750000    1.596201   -0.846201 (VIOLATED)
+u_top_controller/regfile_out[45]        0.750000    1.592818   -0.842818 (VIOLATED)
+u_regfile/macro_in[28]                  0.750000    1.589222   -0.839222 (VIOLATED)
+u_top_controller/la_data_in[127]        0.750000    1.578978   -0.828978 (VIOLATED)
+u_regfile/macro_in[73]                  0.750000    1.577207   -0.827207 (VIOLATED)
+u_top_controller/la_data_in[104]        0.750000    1.573589   -0.823589 (VIOLATED)
+u_top_controller/regfile_out[13]        0.750000    1.565925   -0.815925 (VIOLATED)
+u_top_controller/la_data_in[107]        0.750000    1.565629   -0.815629 (VIOLATED)
+u_top_controller/regfile_out[18]        0.750000    1.564138   -0.814138 (VIOLATED)
+u_alu/macro_in[56]                      0.750000    1.559818   -0.809818 (VIOLATED)
+u_top_controller/la_data_in[106]        0.750000    1.558739   -0.808739 (VIOLATED)
+u_alu/macro_in[26]                      0.750000    1.534649   -0.784649 (VIOLATED)
+u_top_controller/regfile_out[49]        0.750000    1.530720   -0.780720 (VIOLATED)
+u_top_controller/regfile_out[19]        0.750000    1.530125   -0.780125 (VIOLATED)
+u_top_controller/regfile_out[16]        0.750000    1.525051   -0.775051 (VIOLATED)
+u_top_controller/regfile_out[61]        0.750000    1.517212   -0.767212 (VIOLATED)
+u_regfile/macro_in[0]                   0.750000    1.515283   -0.765283 (VIOLATED)
+u_alu/macro_in[18]                      0.750000    1.512342   -0.762342 (VIOLATED)
+u_top_controller/la_data_in[103]        0.750000    1.509161   -0.759161 (VIOLATED)
+u_alu/macro_in[21]                      0.750000    1.495103   -0.745103 (VIOLATED)
+u_top_controller/la_data_in[97]         0.750000    1.491941   -0.741941 (VIOLATED)
+u_top_controller/regfile_out[42]        0.750000    1.486492   -0.736492 (VIOLATED)
+u_top_controller/regfile_out[54]        0.750000    1.485188   -0.735188 (VIOLATED)
+u_regfile/macro_in[13]                  0.750000    1.479067   -0.729067 (VIOLATED)
+u_alu/macro_in[52]                      0.750000    1.476898   -0.726898 (VIOLATED)
+u_top_controller/regfile_out[25]        0.750000    1.475865   -0.725865 (VIOLATED)
+u_alu/macro_in[35]                      0.750000    1.474672   -0.724672 (VIOLATED)
+u_top_controller/regfile_out[55]        0.750000    1.435828   -0.685828 (VIOLATED)
+u_regfile/macro_in[20]                  0.750000    1.434647   -0.684647 (VIOLATED)
+u_top_controller/regfile_out[14]        0.750000    1.434266   -0.684266 (VIOLATED)
+u_top_controller/regfile_out[41]        0.750000    1.433069   -0.683069 (VIOLATED)
+u_regfile/macro_in[22]                  0.750000    1.433038   -0.683038 (VIOLATED)
+u_top_controller/regfile_out[30]        0.750000    1.424211   -0.674211 (VIOLATED)
+u_alu/macro_in[40]                      0.750000    1.423297   -0.673297 (VIOLATED)
+u_top_controller/regfile_out[51]        0.750000    1.416148   -0.666148 (VIOLATED)
+u_top_controller/regfile_out[58]        0.750000    1.397310   -0.647310 (VIOLATED)
+u_regfile/macro_in[36]                  0.750000    1.394009   -0.644009 (VIOLATED)
+u_regfile/macro_in[61]                  0.750000    1.393310   -0.643310 (VIOLATED)
+u_regfile/macro_in[48]                  0.750000    1.393062   -0.643062 (VIOLATED)
+u_top_controller/regfile_out[56]        0.750000    1.383605   -0.633605 (VIOLATED)
+u_top_controller/la_data_in[100]        0.750000    1.382896   -0.632896 (VIOLATED)
+u_alu/macro_in[23]                      0.750000    1.382818   -0.632818 (VIOLATED)
+u_top_controller/regfile_out[11]        0.750000    1.375473   -0.625473 (VIOLATED)
+u_alu/macro_in[53]                      0.750000    1.373513   -0.623513 (VIOLATED)
+u_top_controller/la_data_in[91]         0.750000    1.369257   -0.619257 (VIOLATED)
+u_top_controller/regfile_out[27]        0.750000    1.368071   -0.618071 (VIOLATED)
+u_alu/macro_in[17]                      0.750000    1.363919   -0.613919 (VIOLATED)
+u_alu/macro_in[16]                      0.750000    1.357382   -0.607382 (VIOLATED)
+u_top_controller/regfile_out[40]        0.750000    1.353810   -0.603810 (VIOLATED)
+u_alu/macro_in[15]                      0.750000    1.350737   -0.600737 (VIOLATED)
+u_alu/macro_in[27]                      0.750000    1.349490   -0.599490 (VIOLATED)
+u_top_controller/la_data_in[94]         0.750000    1.344757   -0.594757 (VIOLATED)
+u_top_controller/regfile_out[9]         0.750000    1.340778   -0.590778 (VIOLATED)
+u_top_controller/regfile_out[29]        0.750000    1.339648   -0.589648 (VIOLATED)
+u_alu/macro_in[29]                      0.750000    1.336479   -0.586479 (VIOLATED)
+u_alu/macro_in[55]                      0.750000    1.336438   -0.586438 (VIOLATED)
+u_alu/macro_in[44]                      0.750000    1.321467   -0.571467 (VIOLATED)
+u_top_controller/regfile_out[8]         0.750000    1.314594   -0.564594 (VIOLATED)
+u_top_controller/la_data_in[87]         0.750000    1.314484   -0.564484 (VIOLATED)
+u_top_controller/regfile_out[28]        0.750000    1.311045   -0.561045 (VIOLATED)
+u_regfile/macro_in[33]                  0.750000    1.310809   -0.560809 (VIOLATED)
+u_top_controller/regfile_out[60]        0.750000    1.300740   -0.550740 (VIOLATED)
+u_top_controller/la_data_in[95]         0.750000    1.300301   -0.550301 (VIOLATED)
+u_top_controller/la_data_in[89]         0.750000    1.299530   -0.549530 (VIOLATED)
+u_top_controller/regfile_out[15]        0.750000    1.296050   -0.546050 (VIOLATED)
+u_top_controller/la_data_in[93]         0.750000    1.280704   -0.530704 (VIOLATED)
+u_regfile/macro_in[40]                  0.750000    1.279042   -0.529042 (VIOLATED)
+u_top_controller/regfile_out[21]        0.750000    1.276156   -0.526156 (VIOLATED)
+u_top_controller/regfile_out[34]        0.750000    1.270713   -0.520713 (VIOLATED)
+u_top_controller/regfile_out[5]         0.750000    1.267989   -0.517989 (VIOLATED)
+u_top_controller/la_data_in[96]         0.750000    1.255715   -0.505715 (VIOLATED)
+u_top_controller/la_data_in[86]         0.750000    1.250742   -0.500742 (VIOLATED)
+u_alu/macro_in[6]                       0.750000    1.244671   -0.494671 (VIOLATED)
+u_top_controller/regfile_out[35]        0.750000    1.243410   -0.493410 (VIOLATED)
+u_top_controller/la_data_in[85]         0.750000    1.241464   -0.491464 (VIOLATED)
+u_alu/macro_in[45]                      0.750000    1.237791   -0.487791 (VIOLATED)
+u_top_controller/la_data_in[116]        0.750000    1.236089   -0.486089 (VIOLATED)
+u_alu/macro_in[28]                      0.750000    1.227354   -0.477354 (VIOLATED)
+u_alu/macro_in[47]                      0.750000    1.227204   -0.477204 (VIOLATED)
+u_alu/macro_in[61]                      0.750000    1.223139   -0.473139 (VIOLATED)
+u_top_controller/la_data_in[90]         0.750000    1.219499   -0.469499 (VIOLATED)
+u_alu/macro_in[7]                       0.750000    1.216567   -0.466567 (VIOLATED)
+u_alu/macro_in[51]                      0.750000    1.210858   -0.460858 (VIOLATED)
+u_top_controller/regfile_out[26]        0.750000    1.207023   -0.457023 (VIOLATED)
+u_top_controller/regfile_out[38]        0.750000    1.203890   -0.453890 (VIOLATED)
+u_alu/macro_in[34]                      0.750000    1.200209   -0.450209 (VIOLATED)
+u_top_controller/regfile_out[4]         0.750000    1.194758   -0.444758 (VIOLATED)
+u_top_controller/la_data_in[83]         0.750000    1.191757   -0.441757 (VIOLATED)
+u_regfile/macro_in[18]                  0.750000    1.189028   -0.439028 (VIOLATED)
+u_top_controller/regfile_out[32]        0.750000    1.188093   -0.438093 (VIOLATED)
+u_alu/macro_in[25]                      0.750000    1.183470   -0.433470 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[49]        0.750000    1.180704   -0.430704 (VIOLATED)
+u_alu/macro_in[11]                      0.750000    1.178793   -0.428793 (VIOLATED)
+u_top_controller/regfile_out[31]        0.750000    1.177910   -0.427910 (VIOLATED)
+u_regfile/macro_in[5]                   0.750000    1.171873   -0.421873 (VIOLATED)
+u_alu/macro_in[33]                      0.750000    1.171666   -0.421666 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[44]        0.750000    1.163691   -0.413691 (VIOLATED)
+u_top_controller/regfile_out[2]         0.750000    1.159685   -0.409685 (VIOLATED)
+u_top_controller/regfile_out[39]        0.750000    1.155897   -0.405897 (VIOLATED)
+u_top_controller/regfile_out[1]         0.750000    1.154866   -0.404866 (VIOLATED)
+u_alu/macro_in[54]                      0.750000    1.153927   -0.403927 (VIOLATED)
+u_top_controller/regfile_out[53]        0.750000    1.153863   -0.403863 (VIOLATED)
+u_regfile/macro_in[4]                   0.750000    1.148994   -0.398995 (VIOLATED)
+u_top_controller/la_data_in[81]         0.750000    1.145989   -0.395989 (VIOLATED)
+u_alu/macro_in[48]                      0.750000    1.142167   -0.392167 (VIOLATED)
+u_alu/macro_in[63]                      0.750000    1.136379   -0.386379 (VIOLATED)
+u_alu/macro_in[12]                      0.750000    1.135836   -0.385836 (VIOLATED)
+u_alu/macro_in[39]                      0.750000    1.129621   -0.379621 (VIOLATED)
+u_top_controller/regfile_out[36]        0.750000    1.115938   -0.365938 (VIOLATED)
+u_regfile/macro_in[15]                  0.750000    1.110426   -0.360426 (VIOLATED)
+u_top_controller/regfile_out[48]        0.750000    1.102989   -0.352989 (VIOLATED)
+u_alu/macro_in[42]                      0.750000    1.098719   -0.348719 (VIOLATED)
+u_regfile/macro_in[44]                  0.750000    1.098111   -0.348111 (VIOLATED)
+u_top_controller/la_data_in[80]         0.750000    1.097836   -0.347836 (VIOLATED)
+u_alu/macro_in[50]                      0.750000    1.086375   -0.336375 (VIOLATED)
+u_top_controller/la_data_in[84]         0.750000    1.086255   -0.336255 (VIOLATED)
+u_top_controller/la_data_in[110]        0.750000    1.080637   -0.330637 (VIOLATED)
+u_alu/macro_in[58]                      0.750000    1.062814   -0.312814 (VIOLATED)
+u_top_controller/la_data_in[70]         0.750000    1.059039   -0.309039 (VIOLATED)
+u_regfile/macro_in[37]                  0.750000    1.058301   -0.308301 (VIOLATED)
+u_regfile/macro_in[69]                  0.750000    1.053343   -0.303343 (VIOLATED)
+u_alu/macro_in[30]                      0.750000    1.043364   -0.293364 (VIOLATED)
+u_regfile/macro_in[70]                  0.750000    1.040911   -0.290911 (VIOLATED)
+u_top_controller/la_data_in[111]        0.750000    1.037440   -0.287440 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[43]        0.750000    1.034442   -0.284442 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[55]        0.750000    1.033364   -0.283364 (VIOLATED)
+u_regfile/macro_in[50]                  0.750000    1.018781   -0.268781 (VIOLATED)
+u_alu/macro_in[5]                       0.750000    1.015174   -0.265174 (VIOLATED)
+u_alu/macro_in[20]                      0.750000    1.008573   -0.258573 (VIOLATED)
+u_top_controller/la_data_in[98]         0.750000    1.008279   -0.258279 (VIOLATED)
+u_top_controller/regfile_out[24]        0.750000    1.006250   -0.256250 (VIOLATED)
+u_top_controller/la_data_in[92]         0.750000    1.002943   -0.252943 (VIOLATED)
+u_alu/macro_in[31]                      0.750000    1.001417   -0.251417 (VIOLATED)
+u_top_controller/la_data_in[88]         0.750000    1.000594   -0.250595 (VIOLATED)
+u_top_controller/alu_out[18]            0.750000    0.997142   -0.247142 (VIOLATED)
+u_top_controller/regfile_out[17]        0.750000    0.989559   -0.239559 (VIOLATED)
+u_top_controller/la_data_in[99]         0.750000    0.982548   -0.232548 (VIOLATED)
+u_top_controller/dffram_out[13]         0.750000    0.975227   -0.225227 (VIOLATED)
+u_top_controller/regfile_out[62]        0.750000    0.974023   -0.224023 (VIOLATED)
+la_oenb[0]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[100]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[101]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[102]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[103]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[104]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[105]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[106]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[107]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[108]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[109]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[10]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[110]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[111]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[112]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[113]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[114]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[115]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[116]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[117]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[118]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[119]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[11]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[120]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[121]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[122]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[123]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[124]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[125]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[126]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[127]                            0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[12]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[13]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[14]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[15]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[16]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[17]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[18]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[19]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[1]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[20]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[21]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[22]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[23]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[24]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[25]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[26]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[27]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[28]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[29]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[2]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[30]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[31]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[32]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[33]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[34]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[35]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[36]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[37]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[38]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[39]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[3]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[40]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[41]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[42]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[43]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[44]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[45]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[46]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[47]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[48]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[49]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[4]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[50]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[51]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[52]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[53]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[54]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[55]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[56]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[57]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[58]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[59]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[5]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[60]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[61]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[62]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[63]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[64]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[65]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[66]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[67]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[68]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[69]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[6]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[70]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[71]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[72]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[73]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[74]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[75]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[76]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[77]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[78]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[79]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[7]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[80]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[81]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[82]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[83]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[84]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[85]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[86]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[87]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[88]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[89]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[8]                              0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[90]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[91]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[92]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[93]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[94]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[95]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[96]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[97]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[98]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[99]                             0.750000    0.970000   -0.220000 (VIOLATED)
+la_oenb[9]                              0.750000    0.970000   -0.220000 (VIOLATED)
+u_alu/macro_in[2]                       0.750000    0.961572   -0.211572 (VIOLATED)
+u_alu/macro_in[10]                      0.750000    0.956081   -0.206081 (VIOLATED)
+u_top_controller/regfile_out[47]        0.750000    0.955104   -0.205104 (VIOLATED)
+u_top_controller/la_data_in[79]         0.750000    0.944362   -0.194362 (VIOLATED)
+u_top_controller/la_data_in[60]         0.750000    0.943236   -0.193236 (VIOLATED)
+u_top_controller/alu_out[15]            0.750000    0.939628   -0.189628 (VIOLATED)
+u_top_controller/la_data_in[61]         0.750000    0.930597   -0.180597 (VIOLATED)
+u_top_controller/la_data_in[78]         0.750000    0.920964   -0.170964 (VIOLATED)
+wbs_adr_i[0]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[10]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[11]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[12]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[13]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[14]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[15]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[16]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[17]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[18]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[19]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[1]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[20]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[21]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[22]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[23]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[24]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[25]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[26]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[27]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[28]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[29]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[2]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[30]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[31]                           0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[3]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[4]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[5]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[6]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[7]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[8]                            0.750000    0.920000   -0.170000 (VIOLATED)
+wbs_adr_i[9]                            0.750000    0.920000   -0.170000 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[61]        0.750000    0.912063   -0.162063 (VIOLATED)
+u_regfile/macro_in[39]                  0.750000    0.910407   -0.160407 (VIOLATED)
+u_alu/macro_in[37]                      0.750000    0.909099   -0.159099 (VIOLATED)
+u_top_controller/la_data_in[13]         0.750000    0.908214   -0.158214 (VIOLATED)
+u_top_controller/la_data_in[49]         0.750000    0.907854   -0.157854 (VIOLATED)
+u_top_controller/la_data_in[65]         0.750000    0.905724   -0.155724 (VIOLATED)
+u_top_controller/la_data_in[9]          0.750000    0.904539   -0.154539 (VIOLATED)
+u_top_controller/la_data_in[2]          0.750000    0.902778   -0.152778 (VIOLATED)
+u_top_controller/la_data_in[21]         0.750000    0.899590   -0.149590 (VIOLATED)
+u_top_controller/la_data_in[10]         0.750000    0.897730   -0.147730 (VIOLATED)
+u_top_controller/la_data_in[47]         0.750000    0.897346   -0.147346 (VIOLATED)
+u_top_controller/alu_out[26]            0.750000    0.893364   -0.143365 (VIOLATED)
+u_top_controller/la_data_in[4]          0.750000    0.892745   -0.142745 (VIOLATED)
+u_top_controller/la_data_in[26]         0.750000    0.892719   -0.142719 (VIOLATED)
+u_top_controller/la_data_in[18]         0.750000    0.891876   -0.141876 (VIOLATED)
+u_top_controller/la_data_in[24]         0.750000    0.891195   -0.141195 (VIOLATED)
+u_top_controller/la_data_in[0]          0.750000    0.890768   -0.140769 (VIOLATED)
+u_top_controller/alu_out[23]            0.750000    0.890529   -0.140529 (VIOLATED)
+u_top_controller/la_data_in[71]         0.750000    0.890260   -0.140260 (VIOLATED)
+u_top_controller/la_data_in[30]         0.750000    0.888534   -0.138534 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[32]        0.750000    0.886516   -0.136516 (VIOLATED)
+u_alu/macro_in[13]                      0.750000    0.886382   -0.136382 (VIOLATED)
+u_top_controller/la_data_in[19]         0.750000    0.885988   -0.135988 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[52]        0.750000    0.884712   -0.134712 (VIOLATED)
+u_top_controller/la_data_in[31]         0.750000    0.884459   -0.134459 (VIOLATED)
+u_top_controller/la_data_in[6]          0.750000    0.882871   -0.132871 (VIOLATED)
+u_top_controller/la_data_in[34]         0.750000    0.882151   -0.132151 (VIOLATED)
+u_top_controller/la_data_in[5]          0.750000    0.881910   -0.131910 (VIOLATED)
+u_top_controller/la_data_in[52]         0.750000    0.881865   -0.131865 (VIOLATED)
+u_top_controller/la_data_in[25]         0.750000    0.881284   -0.131284 (VIOLATED)
+u_top_controller/la_data_in[11]         0.750000    0.880423   -0.130423 (VIOLATED)
+u_top_controller/la_data_in[12]         0.750000    0.880363   -0.130363 (VIOLATED)
+u_top_controller/la_data_in[29]         0.750000    0.880139   -0.130139 (VIOLATED)
+u_top_controller/la_data_in[16]         0.750000    0.880098   -0.130098 (VIOLATED)
+u_top_controller/la_data_in[63]         0.750000    0.880082   -0.130082 (VIOLATED)
+u_top_controller/la_data_in[64]         0.750000    0.879117   -0.129117 (VIOLATED)
+u_top_controller/la_data_in[1]          0.750000    0.879076   -0.129076 (VIOLATED)
+u_top_controller/la_data_in[113]        0.750000    0.878974   -0.128974 (VIOLATED)
+u_top_controller/la_data_in[44]         0.750000    0.878972   -0.128973 (VIOLATED)
+u_top_controller/la_data_in[3]          0.750000    0.878578   -0.128578 (VIOLATED)
+u_top_controller/la_data_in[17]         0.750000    0.878034   -0.128034 (VIOLATED)
+u_top_controller/la_data_in[7]          0.750000    0.877948   -0.127948 (VIOLATED)
+u_top_controller/la_data_in[14]         0.750000    0.877351   -0.127351 (VIOLATED)
+u_top_controller/la_data_in[20]         0.750000    0.877163   -0.127163 (VIOLATED)
+u_top_controller/la_data_in[37]         0.750000    0.877060   -0.127060 (VIOLATED)
+u_top_controller/la_data_in[22]         0.750000    0.876385   -0.126385 (VIOLATED)
+u_top_controller/la_data_in[23]         0.750000    0.875974   -0.125974 (VIOLATED)
+u_top_controller/regfile_in[40]         0.750000    0.875927   -0.125927 (VIOLATED)
+u_top_controller/la_data_in[8]          0.750000    0.875831   -0.125831 (VIOLATED)
+u_top_controller/la_data_in[72]         0.750000    0.875034   -0.125034 (VIOLATED)
+u_top_controller/la_data_in[82]         0.750000    0.874851   -0.124851 (VIOLATED)
+u_top_controller/la_data_in[74]         0.750000    0.874781   -0.124781 (VIOLATED)
+u_top_controller/la_data_in[77]         0.750000    0.874510   -0.124510 (VIOLATED)
+u_top_controller/la_data_in[67]         0.750000    0.873925   -0.123925 (VIOLATED)
+u_top_controller/la_data_in[28]         0.750000    0.873670   -0.123670 (VIOLATED)
+u_top_controller/la_data_in[15]         0.750000    0.873552   -0.123552 (VIOLATED)
+u_top_controller/la_data_in[53]         0.750000    0.873376   -0.123376 (VIOLATED)
+u_top_controller/la_data_in[36]         0.750000    0.872993   -0.122993 (VIOLATED)
+u_top_controller/la_data_in[73]         0.750000    0.872308   -0.122308 (VIOLATED)
+u_top_controller/la_data_in[35]         0.750000    0.872068   -0.122068 (VIOLATED)
+u_top_controller/la_data_in[42]         0.750000    0.870934   -0.120934 (VIOLATED)
+u_top_controller/la_data_in[38]         0.750000    0.870231   -0.120231 (VIOLATED)
+u_top_controller/la_data_in[43]         0.750000    0.867825   -0.117825 (VIOLATED)
+u_top_controller/la_data_in[41]         0.750000    0.867608   -0.117608 (VIOLATED)
+u_top_controller/la_data_in[48]         0.750000    0.867505   -0.117505 (VIOLATED)
+u_top_controller/la_data_in[45]         0.750000    0.866263   -0.116263 (VIOLATED)
+u_top_controller/la_data_in[39]         0.750000    0.865467   -0.115467 (VIOLATED)
+u_top_controller/la_data_in[50]         0.750000    0.865276   -0.115276 (VIOLATED)
+u_top_controller/la_data_in[51]         0.750000    0.864809   -0.114809 (VIOLATED)
+u_top_controller/la_data_in[32]         0.750000    0.864414   -0.114414 (VIOLATED)
+u_top_controller/la_data_in[55]         0.750000    0.864162   -0.114162 (VIOLATED)
+u_top_controller/la_data_in[59]         0.750000    0.863997   -0.113997 (VIOLATED)
+u_top_controller/la_data_in[27]         0.750000    0.863688   -0.113688 (VIOLATED)
+u_top_controller/la_data_in[58]         0.750000    0.863666   -0.113666 (VIOLATED)
+u_top_controller/la_data_in[66]         0.750000    0.863555   -0.113555 (VIOLATED)
+u_top_controller/la_data_in[33]         0.750000    0.863432   -0.113432 (VIOLATED)
+u_top_controller/la_data_in[75]         0.750000    0.863223   -0.113223 (VIOLATED)
+u_top_controller/la_data_in[54]         0.750000    0.862662   -0.112662 (VIOLATED)
+u_top_controller/la_data_in[68]         0.750000    0.862131   -0.112131 (VIOLATED)
+u_top_controller/la_data_in[62]         0.750000    0.862129   -0.112129 (VIOLATED)
+u_top_controller/la_data_in[57]         0.750000    0.862107   -0.112107 (VIOLATED)
+u_top_controller/la_data_in[40]         0.750000    0.861845   -0.111845 (VIOLATED)
+u_top_controller/la_data_in[56]         0.750000    0.861746   -0.111746 (VIOLATED)
+u_top_controller/la_data_in[46]         0.750000    0.861424   -0.111424 (VIOLATED)
+u_top_controller/la_data_in[69]         0.750000    0.861328   -0.111328 (VIOLATED)
+u_top_controller/la_data_in[76]         0.750000    0.861050   -0.111050 (VIOLATED)
+la_data_in[0]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[100]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[101]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[102]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[103]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[104]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[105]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[106]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[107]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[108]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[109]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[10]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[110]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[111]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[112]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[113]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[114]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[115]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[116]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[117]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[118]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[119]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[11]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[120]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[121]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[122]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[123]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[124]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[125]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[126]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[127]                         0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[12]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[13]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[14]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[15]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[16]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[17]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[18]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[19]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[1]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[20]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[21]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[22]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[23]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[24]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[25]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[26]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[27]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[28]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[29]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[2]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[30]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[31]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[32]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[33]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[34]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[35]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[36]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[37]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[38]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[39]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[3]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[40]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[41]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[42]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[43]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[44]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[45]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[46]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[47]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[48]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[49]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[4]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[50]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[51]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[52]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[53]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[54]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[55]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[56]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[57]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[58]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[59]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[5]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[60]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[61]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[62]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[63]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[64]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[65]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[66]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[67]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[68]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[69]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[6]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[70]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[71]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[72]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[73]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[74]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[75]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[76]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[77]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[78]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[79]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[7]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[80]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[81]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[82]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[83]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[84]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[85]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[86]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[87]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[88]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[89]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[8]                           0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[90]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[91]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[92]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[93]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[94]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[95]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[96]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[97]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[98]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[99]                          0.750000    0.860000   -0.110000 (VIOLATED)
+la_data_in[9]                           0.750000    0.860000   -0.110000 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[57]        0.750000    0.859793   -0.109794 (VIOLATED)
+u_regfile/macro_in[2]                   0.750000    0.854049   -0.104049 (VIOLATED)
+u_regfile/macro_in[60]                  0.750000    0.852534   -0.102534 (VIOLATED)
+u_top_controller/alu_out[4]             0.750000    0.851916   -0.101916 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[6]         0.750000    0.849196   -0.099196 (VIOLATED)
+wbs_dat_i[0]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[10]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[11]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[12]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[13]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[14]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[15]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[16]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[17]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[18]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[19]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[1]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[20]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[21]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[22]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[23]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[24]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[25]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[26]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[27]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[28]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[29]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[2]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[30]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[31]                           0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[3]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[4]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[5]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[6]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[7]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[8]                            0.750000    0.840000   -0.090000 (VIOLATED)
+wbs_dat_i[9]                            0.750000    0.840000   -0.090000 (VIOLATED)
+u_alu/macro_in[19]                      0.750000    0.839853   -0.089853 (VIOLATED)
+u_alu/macro_in[32]                      0.750000    0.831408   -0.081408 (VIOLATED)
+u_top_controller/alu_out[27]            0.750000    0.823033   -0.073033 (VIOLATED)
+u_top_controller/regfile_in[60]         0.750000    0.819986   -0.069986 (VIOLATED)
+u_ecc_dffram_ctrl/ram_dout[16]          0.750000    0.813686   -0.063686 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[54]        0.750000    0.811631   -0.061631 (VIOLATED)
+u_dffram_ctrl/ram_dout[17]              0.750000    0.805209   -0.055210 (VIOLATED)
+u_top_controller/regfile_out[0]         0.750000    0.796075   -0.046075 (VIOLATED)
+u_top_controller/alu_out[28]            0.750000    0.790841   -0.040841 (VIOLATED)
+u_top_controller/dffram_out[10]         0.750000    0.789416   -0.039416 (VIOLATED)
+u_ecc_dffram_ram/A0[5]                  0.750000    0.789341   -0.039341 (VIOLATED)
+u_regfile/macro_in[41]                  0.750000    0.788186   -0.038186 (VIOLATED)
+u_top_controller/alu_out[20]            0.750000    0.787323   -0.037323 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[63]        0.750000    0.785466   -0.035466 (VIOLATED)
+u_ecc_dffram_ctrl/ram_dout[11]          0.750000    0.783928   -0.033928 (VIOLATED)
+u_ecc_dffram_ram/A0[4]                  0.750000    0.783541   -0.033541 (VIOLATED)
+u_top_controller/alu_out[8]             0.750000    0.782619   -0.032619 (VIOLATED)
+u_top_controller/alu_out[21]            0.750000    0.781307   -0.031307 (VIOLATED)
+u_alu/macro_in[64]                      0.750000    0.779773   -0.029773 (VIOLATED)
+u_dffram_ctrl/la_data_in[32]            0.750000    0.779006   -0.029006 (VIOLATED)
+u_dffram_ram/A0[7]                      0.750000    0.776565   -0.026565 (VIOLATED)
+u_dffram_ctrl/ram_dout[7]               0.750000    0.775417   -0.025418 (VIOLATED)
+u_top_controller/dffram_out[12]         0.750000    0.773147   -0.023147 (VIOLATED)
+u_alu/macro_in[14]                      0.750000    0.772607   -0.022607 (VIOLATED)
+u_top_controller/dffram_out[30]         0.750000    0.764364   -0.014365 (VIOLATED)
+u_dffram_ram/A0[3]                      0.750000    0.761280   -0.011280 (VIOLATED)
+u_top_controller/alu_out[34]            0.750000    0.758548   -0.008548 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[22]        0.750000    0.757532   -0.007532 (VIOLATED)
+u_alu/macro_in[0]                       0.750000    0.755850   -0.005850 (VIOLATED)
+u_ecc_dffram_ctrl/la_data_in[45]        0.750000    0.753419   -0.003419 (VIOLATED)
+u_top_controller/regfile_out[10]        0.750000    0.752667   -0.002667 (VIOLATED)
+u_top_controller/regfile_out[6]         0.750000    0.750306   -0.000306 (VIOLATED)
 
 
 
 ===========================================================================
 report_parasitic_annotation -report_unannotated
 ============================================================================
-Found 186 unannotated drivers.
+Found 268 unannotated drivers.
  analog_io[0]
  analog_io[10]
  analog_io[11]
@@ -178,6 +765,7 @@ Found 186 unannotated drivers.
  analog_io[7]
  analog_io[8]
  analog_io[9]
+ io_in[0]
  io_in[10]
  io_in[11]
  io_in[12]
@@ -188,6 +776,7 @@ Found 186 unannotated drivers.
  io_in[17]
  io_in[18]
  io_in[19]
+ io_in[1]
  io_in[20]
  io_in[21]
  io_in[22]
@@ -198,148 +787,228 @@ Found 186 unannotated drivers.
  io_in[27]
  io_in[28]
  io_in[29]
+ io_in[2]
+ io_in[30]
+ io_in[31]
+ io_in[32]
+ io_in[33]
+ io_in[34]
+ io_in[35]
+ io_in[36]
+ io_in[37]
+ io_in[3]
+ io_in[4]
+ io_in[5]
+ io_in[6]
+ io_in[7]
  io_in[8]
  io_in[9]
+ la_oenb[0]
+ la_oenb[100]
+ la_oenb[101]
+ la_oenb[102]
+ la_oenb[103]
+ la_oenb[104]
+ la_oenb[105]
+ la_oenb[106]
+ la_oenb[107]
+ la_oenb[108]
+ la_oenb[109]
+ la_oenb[10]
+ la_oenb[110]
+ la_oenb[111]
+ la_oenb[112]
+ la_oenb[113]
+ la_oenb[114]
+ la_oenb[115]
+ la_oenb[116]
+ la_oenb[117]
+ la_oenb[118]
+ la_oenb[119]
+ la_oenb[11]
+ la_oenb[120]
+ la_oenb[121]
+ la_oenb[122]
+ la_oenb[123]
+ la_oenb[124]
+ la_oenb[125]
+ la_oenb[126]
+ la_oenb[127]
+ la_oenb[12]
+ la_oenb[13]
+ la_oenb[14]
+ la_oenb[15]
+ la_oenb[16]
+ la_oenb[17]
+ la_oenb[18]
+ la_oenb[19]
+ la_oenb[1]
+ la_oenb[20]
+ la_oenb[21]
+ la_oenb[22]
+ la_oenb[23]
+ la_oenb[24]
+ la_oenb[25]
+ la_oenb[26]
+ la_oenb[27]
+ la_oenb[28]
+ la_oenb[29]
+ la_oenb[2]
+ la_oenb[30]
+ la_oenb[31]
+ la_oenb[32]
+ la_oenb[33]
+ la_oenb[34]
+ la_oenb[35]
+ la_oenb[36]
+ la_oenb[37]
+ la_oenb[38]
+ la_oenb[39]
+ la_oenb[3]
+ la_oenb[40]
+ la_oenb[41]
+ la_oenb[42]
+ la_oenb[43]
+ la_oenb[44]
+ la_oenb[45]
+ la_oenb[46]
+ la_oenb[47]
+ la_oenb[48]
+ la_oenb[49]
+ la_oenb[4]
+ la_oenb[50]
+ la_oenb[51]
+ la_oenb[52]
+ la_oenb[53]
+ la_oenb[54]
+ la_oenb[55]
+ la_oenb[56]
+ la_oenb[57]
+ la_oenb[58]
+ la_oenb[59]
+ la_oenb[5]
+ la_oenb[60]
+ la_oenb[61]
+ la_oenb[62]
+ la_oenb[63]
+ la_oenb[64]
+ la_oenb[65]
+ la_oenb[66]
+ la_oenb[67]
+ la_oenb[68]
+ la_oenb[69]
+ la_oenb[6]
+ la_oenb[70]
+ la_oenb[71]
+ la_oenb[72]
+ la_oenb[73]
+ la_oenb[74]
+ la_oenb[75]
+ la_oenb[76]
+ la_oenb[77]
+ la_oenb[78]
+ la_oenb[79]
+ la_oenb[7]
+ la_oenb[80]
+ la_oenb[81]
+ la_oenb[82]
+ la_oenb[83]
+ la_oenb[84]
+ la_oenb[85]
+ la_oenb[86]
+ la_oenb[87]
+ la_oenb[88]
+ la_oenb[89]
+ la_oenb[8]
+ la_oenb[90]
+ la_oenb[91]
+ la_oenb[92]
+ la_oenb[93]
+ la_oenb[94]
+ la_oenb[95]
+ la_oenb[96]
+ la_oenb[97]
+ la_oenb[98]
+ la_oenb[99]
+ la_oenb[9]
  user_clock2
- mprj/clkload0/X
- mprj/clkload1/X
- mprj/clkload2/X
- mprj/user_proj_example_141/HI
- mprj/user_proj_example_142/HI
- mprj/user_proj_example_143/HI
- mprj/user_proj_example_144/HI
- mprj/user_proj_example_145/HI
- mprj/user_proj_example_146/HI
- mprj/user_proj_example_147/HI
- mprj/user_proj_example_148/HI
- mprj/user_proj_example_149/HI
- mprj/user_proj_example_150/HI
- mprj/user_proj_example_151/HI
- mprj/user_proj_example_152/HI
- mprj/user_proj_example_153/HI
- mprj/user_proj_example_154/HI
- mprj/user_proj_example_155/HI
- mprj/user_proj_example_156/HI
- mprj/user_proj_example_157/HI
- mprj/user_proj_example_158/HI
- mprj/user_proj_example_159/HI
- mprj/user_proj_example_160/HI
- mprj/user_proj_example_161/HI
- mprj/user_proj_example_162/HI
- mprj/user_proj_example_163/HI
- mprj/user_proj_example_164/HI
- mprj/user_proj_example_165/HI
- mprj/user_proj_example_166/HI
- mprj/user_proj_example_167/HI
- mprj/user_proj_example_168/HI
- mprj/user_proj_example_169/HI
- mprj/user_proj_example_170/HI
- mprj/user_proj_example_171/HI
- mprj/user_proj_example_172/HI
- mprj/user_proj_example_173/HI
- mprj/user_proj_example_174/HI
- mprj/user_proj_example_175/HI
- mprj/user_proj_example_176/HI
- mprj/user_proj_example_177/HI
- mprj/user_proj_example_178/HI
- mprj/user_proj_example_179/HI
- mprj/user_proj_example_180/HI
- mprj/user_proj_example_181/HI
- mprj/user_proj_example_182/HI
- mprj/user_proj_example_183/HI
- mprj/user_proj_example_184/HI
- mprj/user_proj_example_185/HI
- mprj/user_proj_example_186/HI
- mprj/user_proj_example_187/HI
- mprj/user_proj_example_188/HI
- mprj/user_proj_example_189/HI
- mprj/user_proj_example_190/HI
- mprj/user_proj_example_191/HI
- mprj/user_proj_example_192/HI
- mprj/user_proj_example_193/HI
- mprj/user_proj_example_194/HI
- mprj/user_proj_example_195/HI
- mprj/user_proj_example_196/HI
- mprj/user_proj_example_197/HI
- mprj/user_proj_example_198/HI
- mprj/user_proj_example_199/HI
- mprj/user_proj_example_200/HI
- mprj/user_proj_example_201/HI
- mprj/user_proj_example_202/HI
- mprj/user_proj_example_203/HI
- mprj/user_proj_example_204/HI
- mprj/user_proj_example_205/HI
- mprj/user_proj_example_206/HI
- mprj/user_proj_example_207/HI
- mprj/user_proj_example_208/HI
- mprj/user_proj_example_209/HI
- mprj/user_proj_example_210/HI
- mprj/user_proj_example_211/HI
- mprj/user_proj_example_212/HI
- mprj/user_proj_example_213/HI
- mprj/user_proj_example_214/HI
- mprj/user_proj_example_215/HI
- mprj/user_proj_example_216/HI
- mprj/user_proj_example_217/HI
- mprj/user_proj_example_218/HI
- mprj/user_proj_example_219/HI
- mprj/user_proj_example_220/HI
- mprj/user_proj_example_221/HI
- mprj/user_proj_example_222/HI
- mprj/user_proj_example_223/HI
- mprj/user_proj_example_224/HI
- mprj/user_proj_example_225/HI
- mprj/user_proj_example_226/HI
- mprj/user_proj_example_227/HI
- mprj/user_proj_example_228/HI
- mprj/user_proj_example_229/HI
- mprj/user_proj_example_230/HI
- mprj/user_proj_example_231/HI
- mprj/user_proj_example_232/HI
- mprj/user_proj_example_233/HI
- mprj/user_proj_example_234/HI
- mprj/user_proj_example_235/HI
- mprj/user_proj_example_236/HI
- mprj/user_proj_example_237/HI
- mprj/user_proj_example_238/HI
- mprj/user_proj_example_239/HI
- mprj/user_proj_example_240/HI
- mprj/user_proj_example_241/HI
- mprj/user_proj_example_242/HI
- mprj/user_proj_example_243/HI
- mprj/user_proj_example_244/HI
- mprj/user_proj_example_245/HI
- mprj/user_proj_example_246/HI
- mprj/user_proj_example_247/HI
- mprj/user_proj_example_248/HI
- mprj/user_proj_example_249/HI
- mprj/user_proj_example_250/HI
- mprj/user_proj_example_251/HI
- mprj/user_proj_example_252/HI
- mprj/user_proj_example_253/HI
- mprj/user_proj_example_254/HI
- mprj/user_proj_example_255/HI
- mprj/user_proj_example_256/HI
- mprj/user_proj_example_257/HI
- mprj/user_proj_example_258/HI
- mprj/user_proj_example_259/HI
- mprj/user_proj_example_260/HI
- mprj/user_proj_example_261/HI
- mprj/user_proj_example_262/HI
- mprj/user_proj_example_263/HI
- mprj/user_proj_example_264/HI
- mprj/user_proj_example_265/HI
- mprj/user_proj_example_266/HI
- mprj/user_proj_example_267/HI
- mprj/user_proj_example_268/HI
- mprj/user_proj_example_269/HI
- mprj/user_proj_example_270/HI
- mprj/user_proj_example_271/HI
+ wb_rst_i
+ wbs_adr_i[0]
+ wbs_adr_i[10]
+ wbs_adr_i[11]
+ wbs_adr_i[12]
+ wbs_adr_i[13]
+ wbs_adr_i[14]
+ wbs_adr_i[15]
+ wbs_adr_i[16]
+ wbs_adr_i[17]
+ wbs_adr_i[18]
+ wbs_adr_i[19]
+ wbs_adr_i[1]
+ wbs_adr_i[20]
+ wbs_adr_i[21]
+ wbs_adr_i[22]
+ wbs_adr_i[23]
+ wbs_adr_i[24]
+ wbs_adr_i[25]
+ wbs_adr_i[26]
+ wbs_adr_i[27]
+ wbs_adr_i[28]
+ wbs_adr_i[29]
+ wbs_adr_i[2]
+ wbs_adr_i[30]
+ wbs_adr_i[31]
+ wbs_adr_i[3]
+ wbs_adr_i[4]
+ wbs_adr_i[5]
+ wbs_adr_i[6]
+ wbs_adr_i[7]
+ wbs_adr_i[8]
+ wbs_adr_i[9]
+ wbs_cyc_i
+ wbs_dat_i[0]
+ wbs_dat_i[10]
+ wbs_dat_i[11]
+ wbs_dat_i[12]
+ wbs_dat_i[13]
+ wbs_dat_i[14]
+ wbs_dat_i[15]
+ wbs_dat_i[16]
+ wbs_dat_i[17]
+ wbs_dat_i[18]
+ wbs_dat_i[19]
+ wbs_dat_i[1]
+ wbs_dat_i[20]
+ wbs_dat_i[21]
+ wbs_dat_i[22]
+ wbs_dat_i[23]
+ wbs_dat_i[24]
+ wbs_dat_i[25]
+ wbs_dat_i[26]
+ wbs_dat_i[27]
+ wbs_dat_i[28]
+ wbs_dat_i[29]
+ wbs_dat_i[2]
+ wbs_dat_i[30]
+ wbs_dat_i[31]
+ wbs_dat_i[3]
+ wbs_dat_i[4]
+ wbs_dat_i[5]
+ wbs_dat_i[6]
+ wbs_dat_i[7]
+ wbs_dat_i[8]
+ wbs_dat_i[9]
+ wbs_sel_i[0]
+ wbs_sel_i[1]
+ wbs_sel_i[2]
+ wbs_sel_i[3]
+ wbs_stb_i
+ wbs_we_i
 Found 0 partially unannotated drivers.
 
 ===========================================================================
-max slew violation count 0
-max fanout violation count 31
+max slew violation count 669
+max fanout violation count 0
 max cap violation count 0
 ============================================================================
 
@@ -415,7 +1084,7 @@ Warning: There are 68 input ports missing set_input_delay.
   io_in[8]
   io_in[9]
   user_clock2
-Warning: There are 236 unconstrained endpoints.
+Warning: There are 203 unconstrained endpoints.
   analog_io[0]
   analog_io[10]
   analog_io[11]
@@ -549,56 +1218,6 @@ Warning: There are 236 unconstrained endpoints.
   la_data_out[125]
   la_data_out[126]
   la_data_out[127]
-  la_data_out[16]
-  la_data_out[17]
-  la_data_out[18]
-  la_data_out[19]
-  la_data_out[20]
-  la_data_out[21]
-  la_data_out[22]
-  la_data_out[23]
-  la_data_out[24]
-  la_data_out[25]
-  la_data_out[26]
-  la_data_out[27]
-  la_data_out[28]
-  la_data_out[29]
-  la_data_out[30]
-  la_data_out[31]
-  la_data_out[32]
-  la_data_out[33]
-  la_data_out[34]
-  la_data_out[35]
-  la_data_out[36]
-  la_data_out[37]
-  la_data_out[38]
-  la_data_out[39]
-  la_data_out[40]
-  la_data_out[41]
-  la_data_out[42]
-  la_data_out[43]
-  la_data_out[44]
-  la_data_out[45]
-  la_data_out[46]
-  la_data_out[47]
-  la_data_out[48]
-  la_data_out[49]
-  la_data_out[50]
-  la_data_out[51]
-  la_data_out[52]
-  la_data_out[53]
-  la_data_out[54]
-  la_data_out[55]
-  la_data_out[56]
-  la_data_out[57]
-  la_data_out[58]
-  la_data_out[59]
-  la_data_out[60]
-  la_data_out[61]
-  la_data_out[62]
-  la_data_out[63]
-  la_data_out[64]
-  la_data_out[65]
   la_data_out[66]
   la_data_out[67]
   la_data_out[68]
@@ -636,10 +1255,19 @@ Warning: There are 236 unconstrained endpoints.
   user_irq[0]
   user_irq[1]
   user_irq[2]
+  wbs_ack_o
+  wbs_dat_o[0]
+  wbs_dat_o[10]
+  wbs_dat_o[11]
+  wbs_dat_o[12]
+  wbs_dat_o[13]
+  wbs_dat_o[14]
+  wbs_dat_o[15]
   wbs_dat_o[16]
   wbs_dat_o[17]
   wbs_dat_o[18]
   wbs_dat_o[19]
+  wbs_dat_o[1]
   wbs_dat_o[20]
   wbs_dat_o[21]
   wbs_dat_o[22]
@@ -650,5 +1278,13 @@ Warning: There are 236 unconstrained endpoints.
   wbs_dat_o[27]
   wbs_dat_o[28]
   wbs_dat_o[29]
+  wbs_dat_o[2]
   wbs_dat_o[30]
   wbs_dat_o[31]
+  wbs_dat_o[3]
+  wbs_dat_o[4]
+  wbs_dat_o[5]
+  wbs_dat_o[6]
+  wbs_dat_o[7]
+  wbs_dat_o[8]
+  wbs_dat_o[9]

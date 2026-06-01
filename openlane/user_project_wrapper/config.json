@@ -20,21 +20,22 @@
     ],
 
     "PNR_SDC_FILE": "dir::signoff.sdc",
+    "FALLBACK_SDC_FILE": "dir::signoff.sdc",
     
     "//": "Hardening strategy variables (this is for 1-Macro-First Hardening). Visit https://docs.google.com/document/d/1pf-wbpgjeNEM-1TcvX2OJTkHjqH_C9p-LURCASS0Zo8 for more info",
-    "SYNTH_ELABORATE_ONLY": true,
-    "RUN_POST_GPL_DESIGN_REPAIR": false,
-    "RUN_POST_CTS_RESIZER_TIMING": false,
-    "DESIGN_REPAIR_BUFFER_INPUT_PORTS": false,
-    "FP_PDN_ENABLE_RAILS": false,
-    "RUN_ANTENNA_REPAIR": false,
-    "RUN_FILL_INSERTION": false,
-    "RUN_TAP_ENDCAP_INSERTION": false,
-    "RUN_CTS": false,
-    "RUN_IRDROP_REPORT": false,
-    "ERROR_ON_SYNTH_CHECKS": false,
-    "RUN_LINTER": false,
-    "RUN_KLAYOUT_STREAMOUT": false,
+    "SYNTH_ELABORATE_ONLY": false,
+    "RUN_POST_GPL_DESIGN_REPAIR": true,
+    "RUN_POST_CTS_RESIZER_TIMING": true,
+    "DESIGN_REPAIR_BUFFER_INPUT_PORTS": true,
+    "FP_PDN_ENABLE_RAILS": true,
+    "RUN_ANTENNA_REPAIR": true,
+    "RUN_FILL_INSERTION": true,
+    "RUN_TAP_ENDCAP_INSERTION": true,
+    "RUN_CTS": true,
+    "RUN_IRDROP_REPORT": true,
+    "ERROR_ON_SYNTH_CHECKS": true,
+    "RUN_LINTER": true,
+    "RUN_KLAYOUT_STREAMOUT": true,
 
     "//": "Macros configurations",
 "MACROS": {
@@ -43,7 +44,7 @@
         "lef": ["dir::../../lef/dffram_project.lef"],
         "instances": {
             "u_dffram_ctrl": {
-                "location": [100, 100],
+                "location": [100, 700],
                 "orientation": "N"
             }
         },
@@ -58,7 +59,7 @@
         "lef": ["dir::../../lef/alu_wrapper.lef"],
         "instances": {
             "u_alu": {
-                "location": [2500, 100],
+                "location": [1000, 2700],
                 "orientation": "N"
             }
         },
@@ -88,7 +89,7 @@
         "lef": ["dir::../../lef/dffram_project_ecc.lef"],
         "instances": {
             "u_ecc_dffram_ctrl": {
-                "location": [1700, 1850],
+                "location": [1800, 700],
                 "orientation": "N"
             }
         },
@@ -107,7 +108,7 @@
     ],
     "instances": {
         "u_top_controller": {
-            "location": [100, 1100],
+            "location": [60, 100],
             "orientation": "N"
         }
     },
@@ -127,11 +128,11 @@
             ],
             "instances": {
                 "u_dffram_ram": {
-                    "location": [800, 100],
+                    "location": [100, 1400],
                     "orientation": "N"
                 },
                 "u_ecc_dffram_ram": {
-                    "location": [1650, 500],
+                    "location": [1600, 1900],
                     "orientation": "N"
                 }
             },
@@ -148,9 +149,9 @@
     "u_alu vccd1 vssd1 vccd1 vssd1",
     "u_regfile vccd1 vssd1 vccd1 vssd1",
     "u_ecc_dffram_ctrl vccd1 vssd1 vccd1 vssd1",
-    "u_dffram_ram VPWR VGND vccd1 vssd1",
+    "u_dffram_ram vccd1 vssd1 VPWR VGND",
     "u_top_controller vccd1 vssd1 vccd1 vssd1",
-    "u_ecc_dffram_ram VPWR VGND vccd1 vssd1"
+    "u_ecc_dffram_ram vccd1 vssd1 VPWR VGND"
 ],
 
     "//": "PDN configurations",

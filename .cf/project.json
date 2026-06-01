@@ -1,0 +1,12 @@
+{
+  "project": {
+    "name": "example_caravel_user_project",
+    "type": "digital",
+    "user": "daniel-limbrick",
+    "version": "1",
+    "user_project_wrapper_hash": "",
+    "submission_state": "Draft",
+    "github_repo_url": "https://github.com/dblimbrickNCAT/ECC_DFFRAM_ALU_Regfile_caravel",
+    "platform_project_id": "a106a0b8-e156-4510-90af-ac5c15452ff7"
+  }
+}

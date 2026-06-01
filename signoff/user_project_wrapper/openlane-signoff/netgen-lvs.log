@@ -2,20 +2,20 @@ Netgen 1.5.278 compiled on Sun Sep 29 13:29:03 UTC 2024
 Warning: netgen command 'format' use fully-qualified name '::netgen::format'
 Warning: netgen command 'global' use fully-qualified name '::netgen::global'
 Warning:  A case-insensitive file has been read and so the	verilog file must be treated case-insensitive to match.
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_12.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_12.spice'...
 Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
 Creating placeholder cell definition.
 Call to undefined subcircuit sky130_fd_pr__nfet_01v8
 Creating placeholder cell definition.
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_20_12.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_40_12.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_60_12.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_80_12.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_12.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_2.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_4.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_8.spice'...
-Reading SPICE netlist file '/home/marwan/caravel_user_project/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_20_12.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_40_12.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_60_12.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_80_12.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_12.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_2.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_4.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_8.spice'...
+Reading SPICE netlist file '/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice'...
 Call to undefined subcircuit sky130_fd_pr__res_generic_po
 Creating placeholder cell definition.
 Call to undefined subcircuit sky130_fd_pr__special_nfet_01v8
@@ -29,11 +29,16 @@ Creating placeholder cell definition.
 Call to undefined subcircuit sky130_fd_sc_hd__nor2_2
 Creating placeholder cell definition.
 Warning:  A case-insensitive file has been read and so the	verilog file must be treated case-insensitive to match.
-Creating placeholder cell definition for module user_proj_example.
+Creating placeholder cell definition for module alu_wrapper.
+Creating placeholder cell definition for module dffram_project.
+Creating placeholder cell definition for module DFFRAM512x32.
+Creating placeholder cell definition for module dffram_project_ecc.
+Creating placeholder cell definition for module regfile_wrapper.
+Creating placeholder cell definition for module top_controller.
 Treating empty subcircuits as black-box cells
 Generating JSON file result
 
-Reading setup file /nix/store/pqxyc4xmydcs5adig47yyc29r3svp5nx-python3-3.11.9-env/lib/python3.11/site-packages/librelane/scripts/netgen/setup.tcl
+Reading setup file /nix/store/wn1fdnkvfs0r3b197kgsf2fwavmsn82c-python3.11-librelane-2.4.6/lib/python3.11/site-packages/librelane/scripts/netgen/setup.tcl
 
 Model sky130_fd_pr__res_generic_po pin 1 == 2
 No property value found for device sky130_fd_pr__res_generic_po
@@ -92,33 +97,88 @@ No property perim found for device sky130_fd_pr__special_pfet_01v8_hvt
 No property topography found for device sky130_fd_pr__special_pfet_01v8_hvt
 No property value found for device sky130_fd_pr__diode_pw2nd_05v5
 No property mult found for device sky130_fd_pr__diode_pw2nd_05v5
-Comparison output logged to file /home/marwan/caravel_user_project/openlane/user_project_wrapper/runs/25_11_11_05_00/61-netgen-lvs/reports/lvs.netgen.rpt
-Logging to file "/home/marwan/caravel_user_project/openlane/user_project_wrapper/runs/25_11_11_05_00/61-netgen-lvs/reports/lvs.netgen.rpt" enabled
+Comparison output logged to file /mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/openlane/user_project_wrapper/runs/26_06_01_04_07/54-netgen-lvs/reports/lvs.netgen.rpt
+Logging to file "/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/openlane/user_project_wrapper/runs/26_06_01_04_07/54-netgen-lvs/reports/lvs.netgen.rpt" enabled
 
-Contents of circuit 1:  Circuit: 'user_proj_example'
-Circuit user_proj_example contains 0 device instances.
-Circuit contains 0 nets, and 543 disconnected pins.
-Contents of circuit 2:  Circuit: 'user_proj_example'
-Circuit user_proj_example contains 0 device instances.
+Contents of circuit 1:  Circuit: 'top_controller'
+Circuit top_controller contains 0 device instances.
+Circuit contains 0 nets, and 809 disconnected pins.
+Contents of circuit 2:  Circuit: 'top_controller'
+Circuit top_controller contains 0 device instances.
 Circuit contains 0 nets.
 
-Circuit user_proj_example contains no devices.
+Circuit top_controller contains no devices.
+
+Contents of circuit 1:  Circuit: 'dffram_project'
+Circuit dffram_project contains 0 device instances.
+Circuit contains 0 nets, and 176 disconnected pins.
+Contents of circuit 2:  Circuit: 'dffram_project'
+Circuit dffram_project contains 0 device instances.
+Circuit contains 0 nets.
+
+Circuit dffram_project contains no devices.
+
+Contents of circuit 1:  Circuit: 'DFFRAM512x32'
+Circuit DFFRAM512x32 contains 0 device instances.
+Circuit contains 0 nets, and 81 disconnected pins.
+Contents of circuit 2:  Circuit: 'DFFRAM512x32'
+Circuit DFFRAM512x32 contains 0 device instances.
+Circuit contains 0 nets.
+
+Circuit DFFRAM512x32 contains no devices.
+
+Contents of circuit 1:  Circuit: 'regfile_wrapper'
+Circuit regfile_wrapper contains 0 device instances.
+Circuit contains 0 nets, and 144 disconnected pins.
+Contents of circuit 2:  Circuit: 'regfile_wrapper'
+Circuit regfile_wrapper contains 0 device instances.
+Circuit contains 0 nets.
+
+Circuit regfile_wrapper contains no devices.
+
+Contents of circuit 1:  Circuit: 'dffram_project_ecc'
+Circuit dffram_project_ecc contains 0 device instances.
+Circuit contains 0 nets, and 181 disconnected pins.
+Contents of circuit 2:  Circuit: 'dffram_project_ecc'
+Circuit dffram_project_ecc contains 0 device instances.
+Circuit contains 0 nets.
+
+Circuit dffram_project_ecc contains no devices.
+
+Contents of circuit 1:  Circuit: 'alu_wrapper'
+Circuit alu_wrapper contains 0 device instances.
+Circuit contains 0 nets, and 104 disconnected pins.
+Contents of circuit 2:  Circuit: 'alu_wrapper'
+Circuit alu_wrapper contains 0 device instances.
+Circuit contains 0 nets.
+
+Circuit alu_wrapper contains no devices.
 
 Contents of circuit 1:  Circuit: 'user_project_wrapper'
-Circuit user_project_wrapper contains 1 device instances.
-  Class: user_proj_example     instances:   1
-Circuit contains 543 nets, and 102 disconnected pins.
+Circuit user_project_wrapper contains 7 device instances.
+  Class: dffram_project_ecc    instances:   1
+  Class: top_controller        instances:   1
+  Class: alu_wrapper           instances:   1
+  Class: DFFRAM512x32          instances:   2
+  Class: regfile_wrapper       instances:   1
+  Class: dffram_project        instances:   1
+Circuit contains 966 nets, and 274 disconnected pins.
 Contents of circuit 2:  Circuit: 'user_project_wrapper'
-Circuit user_project_wrapper contains 1 device instances.
-  Class: user_proj_example     instances:   1
-Circuit contains 543 nets, and 102 disconnected pins.
+Circuit user_project_wrapper contains 7 device instances.
+  Class: dffram_project_ecc    instances:   1
+  Class: top_controller        instances:   1
+  Class: alu_wrapper           instances:   1
+  Class: DFFRAM512x32          instances:   2
+  Class: regfile_wrapper       instances:   1
+  Class: dffram_project        instances:   1
+Circuit contains 966 nets, and 274 disconnected pins.
 
-Circuit 1 contains 1 devices, Circuit 2 contains 1 devices.
-Circuit 1 contains 543 nets,    Circuit 2 contains 543 nets.
+Circuit 1 contains 7 devices, Circuit 2 contains 7 devices.
+Circuit 1 contains 966 nets,    Circuit 2 contains 966 nets.
 
 
 Final result: 
 Circuits match uniquely.
 .
-Logging to file "/home/marwan/caravel_user_project/openlane/user_project_wrapper/runs/25_11_11_05_00/61-netgen-lvs/reports/lvs.netgen.rpt" disabled
+Logging to file "/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/openlane/user_project_wrapper/runs/26_06_01_04_07/54-netgen-lvs/reports/lvs.netgen.rpt" disabled
 LVS Done.

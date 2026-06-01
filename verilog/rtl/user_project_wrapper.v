@@ -97,6 +97,7 @@ wire [63:0] regfile_out;
 wire [35:0] ecc_out;
 
 top_controller u_top_controller (
+    .wb_clk_i(wb_clk_i),
     .la_data_in(la_data_in),
     .la_data_out(la_data_out),
 
@@ -108,13 +109,8 @@ top_controller u_top_controller (
     .dffram_out(dffram_out),
     .alu_out(alu_out),
     .regfile_out(regfile_out),
-    .ecc_out(ecc_out),
+    .ecc_out(ecc_out)
 
-    .wbs_ack_o(wbs_ack_o),
-    .wbs_dat_o(wbs_dat_o),
-    .io_out(io_out),
-    .io_oeb(io_oeb),
-    .user_irq(user_irq)
 );
 
 

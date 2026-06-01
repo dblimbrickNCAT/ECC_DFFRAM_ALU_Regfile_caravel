@@ -132,7 +132,7 @@
     "PDK": "sky130A",
     "CLOCK_PERIOD": 25,
     "CLOCK_PORT": "wb_clk_i",
-    "CLOCK_NET": "counter.clk",
+    "CLOCK_NET": null,
     "VDD_NETS": [
         "vccd1"
     ],
@@ -142,8 +142,8 @@
     "DIE_AREA": [
         0,
         0,
-        1200,
-        1200
+        2800,
+        500
     ],
     "EXTRA_EXCLUDED_CELLS": null,
     "MACROS": null,
@@ -302,7 +302,7 @@
     "FP_IO_VTHICKNESS_MULT": 2,
     "FP_IO_HTHICKNESS_MULT": 2,
     "FP_IO_MIN_DISTANCE": 3,
-    "FP_PIN_ORDER_CFG": null,
+    "FP_PIN_ORDER_CFG": "/mnt/ssd_sandisk_2TB/caravel_projects/ECC_DFFRAM_ALU_Regfile_caravel/openlane/top_controller/pin_order.cfg",
     "FP_IO_VLENGTH": 4,
     "FP_IO_HLENGTH": 4,
     "ERRORS_ON_UNMATCHED_IO": "unmatched_design",
