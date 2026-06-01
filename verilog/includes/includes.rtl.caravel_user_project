@@ -15,6 +15,11 @@
 
 # Caravel user project includes
 -v $(USER_PROJECT_VERILOG)/rtl/user_project_wrapper.v	     
--v $(USER_PROJECT_VERILOG)/rtl/user_proj_example.v
+-v $(USER_PROJECT_VERILOG)/rtl/alu_wrapper.blackbox.v	     
+-v $(USER_PROJECT_VERILOG)/rtl/regfile_wrapper.blackbox.v	     
+-v $(USER_PROJECT_VERILOG)/rtl/dffram_project.blackbox.v	     
+-v $(USER_PROJECT_VERILOG)/rtl/dffram_project_ecc.blackbox.v	     
+-v $(USER_PROJECT_VERILOG)/rtl/DFFRAM512x32.v
+
 
  

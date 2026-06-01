@@ -1,9 +1,24 @@
 {
     "//": "Design files",
-    "VERILOG_FILES": [
-        "dir::../../verilog/rtl/defines.v",
-        "dir::../../verilog/rtl/user_project_wrapper.v"
+"VERILOG_FILES": [
+    "dir::../../verilog/rtl/defines.v",
+    "dir::../../verilog/rtl/user_project_wrapper.v"
+],
+"VERILOG_FILES_BLACKBOX": [
+    "dir::../../verilog/gl/dffram_project.v",
+    "dir::../../verilog/gl/dffram_project_ecc.v",
+    "dir::../../verilog/gl/alu_wrapper.v",
+    "dir::../../verilog/gl/regfile_wrapper.v",
+    "dir::../../verilog/gl/top_controller.v",
+    "dir::../../verilog/gl/DFFRAM512x32.v"
+],
+    "EXTRA_LEFS": [
+        "dir::../../lef/DFFRAM512x32.lef"
     ],
+    "EXTRA_GDS_FILES": [
+        "dir::../../gds/DFFRAM512x32.gds"
+    ],
+
     "PNR_SDC_FILE": "dir::signoff.sdc",
     
     "//": "Hardening strategy variables (this is for 1-Macro-First Hardening). Visit https://docs.google.com/document/d/1pf-wbpgjeNEM-1TcvX2OJTkHjqH_C9p-LURCASS0Zo8 for more info",
@@ -18,42 +33,125 @@
     "RUN_CTS": false,
     "RUN_IRDROP_REPORT": false,
     "ERROR_ON_SYNTH_CHECKS": false,
+    "RUN_LINTER": false,
+    "RUN_KLAYOUT_STREAMOUT": false,
 
     "//": "Macros configurations",
-    "MACROS": {
-        "user_proj_example": {
+"MACROS": {
+    "dffram_project": {
+        "gds": ["dir::../../gds/dffram_project.gds"],
+        "lef": ["dir::../../lef/dffram_project.lef"],
+        "instances": {
+            "u_dffram_ctrl": {
+                "location": [100, 100],
+                "orientation": "N"
+            }
+        },
+        "nl": ["dir::../../verilog/gl/dffram_project.v"],
+        "lib": {
+            "*": "dir::../../lib/dffram_project.lib"
+        }
+    },
+
+    "alu_wrapper": {
+        "gds": ["dir::../../gds/alu_wrapper.gds"],
+        "lef": ["dir::../../lef/alu_wrapper.lef"],
+        "instances": {
+            "u_alu": {
+                "location": [2500, 100],
+                "orientation": "N"
+            }
+        },
+        "nl": ["dir::../../verilog/gl/alu_wrapper.v"],
+        "lib": {
+            "*": "dir::../../lib/alu_wrapper.lib"
+        }
+    },
+
+    "regfile_wrapper": {
+        "gds": ["dir::../../gds/regfile_wrapper.gds"],
+        "lef": ["dir::../../lef/regfile_wrapper.lef"],
+        "instances": {
+            "u_regfile": {
+                "location": [100, 2700],
+                "orientation": "N"
+            }
+        },
+        "nl": ["dir::../../verilog/gl/regfile_wrapper.v"],
+        "lib": {
+            "*": "dir::../../lib/regfile_wrapper.lib"
+        }
+    },
+
+    "dffram_project_ecc": {
+        "gds": ["dir::../../gds/dffram_project_ecc.gds"],
+        "lef": ["dir::../../lef/dffram_project_ecc.lef"],
+        "instances": {
+            "u_ecc_dffram_ctrl": {
+                "location": [1700, 1850],
+                "orientation": "N"
+            }
+        },
+        "nl": ["dir::../../verilog/gl/dffram_project_ecc.v"],
+        "lib": {
+            "*": "dir::../../lib/dffram_project_ecc.lib"
+        }
+
+    },
+"top_controller": {
+    "gds": [
+        "dir::../../gds/top_controller.gds"
+    ],
+    "lef": [
+        "dir::../../lef/top_controller.lef"
+    ],
+    "instances": {
+        "u_top_controller": {
+            "location": [100, 1100],
+            "orientation": "N"
+        }
+    },
+    "nl": [
+        "dir::../../verilog/gl/top_controller.v"
+    ],
+    "lib": {
+        "*": "dir::../../lib/top_controller.lib"
+    }
+},
+        "DFFRAM512x32": {
             "gds": [
-                "dir::../../gds/user_proj_example.gds"
+                "dir::../../gds/DFFRAM512x32.gds"
             ],
             "lef": [
-                "dir::../../lef/user_proj_example.lef"
+                "dir::../../lef/DFFRAM512x32.lef"
             ],
             "instances": {
-                "mprj": {
-                    "location": [60, 15],
+                "u_dffram_ram": {
+                    "location": [800, 100],
+                    "orientation": "N"
+                },
+                "u_ecc_dffram_ram": {
+                    "location": [1650, 500],
                     "orientation": "N"
                 }
             },
             "nl": [
-                "dir::../../verilog/gl/user_proj_example.v"
+                "dir::../../verilog/gl/DFFRAM512x32.v"
             ],
-            "spef": {
-                "min_*": [
-                    "dir::../../spef/multicorner/user_proj_example.min.spef"
-                ],
-                "nom_*": [
-                    "dir::../../spef/multicorner/user_proj_example.nom.spef"
-                ],
-                "max_*": [
-                    "dir::../../spef/multicorner/user_proj_example.max.spef"
-                ]
-            },
             "lib": {
-                "*": "dir::../../lib/user_proj_example.lib"
+                "*": "dir::../../lib/DFFRAM512x32.Typical.lib"
             }
         }
-    },
-    "PDN_MACRO_CONNECTIONS": ["mprj vccd2 vssd2 vccd1 vssd1"],
+},
+"PDN_MACRO_CONNECTIONS": [
+    "u_dffram_ctrl vccd1 vssd1 vccd1 vssd1",
+    "u_alu vccd1 vssd1 vccd1 vssd1",
+    "u_regfile vccd1 vssd1 vccd1 vssd1",
+    "u_ecc_dffram_ctrl vccd1 vssd1 vccd1 vssd1",
+    "u_dffram_ram VPWR VGND vccd1 vssd1",
+    "u_top_controller vccd1 vssd1 vccd1 vssd1",
+    "u_ecc_dffram_ram VPWR VGND vccd1 vssd1"
+],
 
     "//": "PDN configurations",
     "FP_PDN_VOFFSET": 5,
@@ -69,8 +167,8 @@
     "//": "Magic variables",
     "MAGIC_DRC_USE_GDS": true,
 
-    "DRT_THREADS": 1,
-    "MAX_TRANSITION_CONSTRAINT": 1.5,
+    "//DRT_THREADS": 1,
+    "//MAX_TRANSITION_CONSTRAINT": 1.5,
 
     "//": "Fixed configurations for caravel. You should NOT edit this section",
     "DESIGN_NAME": "user_project_wrapper",
@@ -99,7 +197,7 @@
     "CLOCK_PORT": "wb_clk_i",
     "SIGNOFF_SDC_FILE": "dir::signoff.sdc",
     "MAGIC_DEF_LABELS": false,
-    "CLOCK_PERIOD": 25,
+    "CLOCK_PERIOD": 100,
     "MAGIC_ZEROIZE_ORIGIN": false,
     "meta": {
         "version": 2

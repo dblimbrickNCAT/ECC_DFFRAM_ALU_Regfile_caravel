@@ -79,43 +79,150 @@ module user_project_wrapper #(
 );
 
 /*--------------------------------------*/
-/* User project is instantiated  here   */
+/* User project is instantiated here    */
 /*--------------------------------------*/
 
-user_proj_example mprj (
-`ifdef USE_POWER_PINS
-	.vccd1(vccd1),	// User area 1 1.8V power
-	.vssd1(vssd1),	// User area 1 digital ground
-`endif
+// ------------------------------------------------------------
+// Top controller interconnect
+// ------------------------------------------------------------
 
-    .wb_clk_i(wb_clk_i),
-    .wb_rst_i(wb_rst_i),
+wire [63:0] dffram_in;
+wire [65:0] alu_in;
+wire [76:0] regfile_in;
+wire [63:0] ecc_in;
 
-    // MGMT SoC Wishbone Slave
+wire [31:0] dffram_out;
+wire [35:0] alu_out;
+wire [63:0] regfile_out;
+wire [35:0] ecc_out;
 
-    .wbs_cyc_i(wbs_cyc_i),
-    .wbs_stb_i(wbs_stb_i),
-    .wbs_we_i(wbs_we_i),
-    .wbs_sel_i(wbs_sel_i),
-    .wbs_adr_i(wbs_adr_i),
-    .wbs_dat_i(wbs_dat_i),
-    .wbs_ack_o(wbs_ack_o),
-    .wbs_dat_o(wbs_dat_o),
-
-    // Logic Analyzer
-
+top_controller u_top_controller (
     .la_data_in(la_data_in),
     .la_data_out(la_data_out),
-    .la_oenb (la_oenb),
 
-    // IO Pads
+    .dffram_in(dffram_in),
+    .alu_in(alu_in),
+    .regfile_in(regfile_in),
+    .ecc_in(ecc_in),
 
-    .io_in ({io_in[37:30],io_in[7:0]}),
-    .io_out({io_out[37:30],io_out[7:0]}),
-    .io_oeb({io_oeb[37:30],io_oeb[7:0]}),
+    .dffram_out(dffram_out),
+    .alu_out(alu_out),
+    .regfile_out(regfile_out),
+    .ecc_out(ecc_out),
 
-    // IRQ
-    .irq(user_irq)
+    .wbs_ack_o(wbs_ack_o),
+    .wbs_dat_o(wbs_dat_o),
+    .io_out(io_out),
+    .io_oeb(io_oeb),
+    .user_irq(user_irq)
+);
+
+
+// ------------------------------------------------------------
+// Regular DFFRAM project: controller + RAM macro
+// ------------------------------------------------------------
+
+wire        dffram_ram_en;
+wire [3:0]  dffram_ram_we;
+wire [8:0]  dffram_ram_addr;
+wire [31:0] dffram_ram_din;
+wire [31:0] dffram_ram_dout;
+
+dffram_project u_dffram_ctrl (
+`ifdef USE_POWER_PINS
+    .vccd1(vccd1),
+    .vssd1(vssd1),
+`endif
+    .la_data_in(dffram_in),
+    .la_data_out(dffram_out),
+
+    .ram_en(dffram_ram_en),
+    .ram_we(dffram_ram_we),
+    .ram_addr(dffram_ram_addr),
+    .ram_din(dffram_ram_din),
+    .ram_dout(dffram_ram_dout)
+);
+
+DFFRAM512x32 u_dffram_ram (
+    .CLK(wb_clk_i),
+`ifdef USE_POWER_PINS
+    .VGND(vssd1),
+    .VPWR(vccd1),
+`endif
+    .EN0(dffram_ram_en),
+    .A0(dffram_ram_addr),
+    .Di0(dffram_ram_din),
+    .Do0(dffram_ram_dout),
+    .WE0(dffram_ram_we)
+);
+
+// ------------------------------------------------------------
+// ALU macro
+// ------------------------------------------------------------
+
+
+alu_wrapper u_alu (
+`ifdef USE_POWER_PINS
+    .vccd1(vccd1),
+    .vssd1(vssd1),
+`endif
+    .macro_in(alu_in),
+    .macro_out(alu_out)
+);
+
+// ------------------------------------------------------------
+// Register file macro
+// ------------------------------------------------------------
+
+
+regfile_wrapper u_regfile (
+`ifdef USE_POWER_PINS
+    .vccd1(vccd1),
+    .vssd1(vssd1),
+`endif
+    .clk(wb_clk_i),
+    .macro_in(regfile_in),
+    .macro_out(regfile_out)
+);
+
+// ------------------------------------------------------------
+// ECC DFFRAM project: controller + RAM macro
+// ------------------------------------------------------------
+
+wire        ecc_ram_en;
+wire [3:0]  ecc_ram_we;
+wire [8:0]  ecc_ram_addr;
+wire [31:0] ecc_ram_din;
+wire [31:0] ecc_ram_dout;
+
+dffram_project_ecc u_ecc_dffram_ctrl (
+`ifdef USE_POWER_PINS
+    .vccd1(vccd1),
+    .vssd1(vssd1),
+`endif
+    .clk(wb_clk_i),
+
+    .la_data_in(ecc_in),
+    .la_data_out(ecc_out),
+
+    .ram_en(ecc_ram_en),
+    .ram_we(ecc_ram_we),
+    .ram_addr(ecc_ram_addr),
+    .ram_din(ecc_ram_din),
+    .ram_dout(ecc_ram_dout)
+);
+
+DFFRAM512x32 u_ecc_dffram_ram (
+    .CLK(wb_clk_i),
+`ifdef USE_POWER_PINS
+    .VGND(vssd1),
+    .VPWR(vccd1),
+`endif
+    .EN0(ecc_ram_en),
+    .A0(ecc_ram_addr),
+    .Di0(ecc_ram_din),
+    .Do0(ecc_ram_dout),
+    .WE0(ecc_ram_we)
 );
 
 endmodule	// user_project_wrapper
